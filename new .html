@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Higher Order Function Example</title>
+</head>
+<body>
+
+<h2>Higher Order Function Demo</h2>
+<input type="number" id="n1"><br><br>
+<input type="number" id="n2">
+<button onclick="showResult()">Click Me</button>
+
+<p id="result"></p>
+
+<script>
+  // Higher-order function
+  function operate(a, b, operation) {
+  
+    return operation(a, b);
+  }
+
+  function add(x, y) {
+    return x + y;
+  }
+
+  function multiply(x, y) {
+    return x * y;
+  }
+
+  function showResult() {
+    let num1=Number(document.getElementById("n1").value);
+    let num2=Number(document.getElementById("n2").value);
+    let sum = operate(num1,num2, add);
+    let product = operate(num1,num2, multiply);
+
+    document.getElementById("result").innerHTML =
+      "Addition: " + sum + "<br>Multiplication: " + product;
+  }
+</script>
+
+</body>
+</html>
